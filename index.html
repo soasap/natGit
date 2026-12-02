@@ -1,0 +1,91 @@
+<html>
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Natle: Explore space and sea, together</title>
+    <meta name="description" content="Weekly space and ocean adventures for families. Coming soon.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: radial-gradient(ellipse at top, #1e1b4b 0%, #020617 60%);
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: .2
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        .wave {
+            animation: drift 8s infinite linear;
+        }
+
+        @keyframes drift {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-slate-100 overflow-hidden relative flex items-center justify-center">
+    <div id="stars" class="absolute inset-0"></div>
+
+    <main class="relative z-10 text-center px-6">
+        <p class="text-sm uppercase tracking-[0.3em] text-cyan-300">Coming soon</p>
+        <h1 class="mt-4 text-6xl md:text-8xl font-extrabold">
+            Natle<span class="text-cyan-400">.</span>
+        </h1>
+        <p
+            class="mt-4 text-2xl md:text-3xl font-semibold bg-gradient-to-r from-indigo-300 via-cyan-300 to-teal-300 bg-clip-text text-transparent">
+            Explore space and sea, together
+        </p>
+        <p class="mt-6 max-w-xl mx-auto text-lg text-slate-300">
+            One amazing space or ocean adventure for your family, every week. 🚀🌊
+        </p>
+        <a href="mailto:hello@natle.ai" class="mt-10 inline-block rounded-full bg-cyan-500 hover:bg-cyan-400
+       px-8 py-3 font-semibold text-slate-950 transition">Get in touch</a>
+    </main>
+
+    <svg class="wave absolute bottom-0 left-0 w-[200%] h-32 opacity-40" viewBox="0 0 1440 120"
+        preserveAspectRatio="none">
+        <path fill="#0e7490" d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z" />
+    </svg>
+
+    <script>
+        const s = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) {
+            const d = document.createElement('div');
+            d.className = 'star';
+            d.style.left = Math.random() * 100 + '%';
+            d.style.top = Math.random() * 80 + '%';
+            d.style.animationDelay = Math.random() * 3 + 's';
+            s.appendChild(d);
+        }
+    </script>
+</body>
+
+</html>
